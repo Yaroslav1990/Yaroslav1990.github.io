@@ -8,21 +8,28 @@
 
     <style>
         :root {
+            /* Цвета под твою иконку */
+            --bg-gradient-start: #ff6b6b;   /* Кораллово-красный — тёплый акцент из фона */
+            --bg-gradient-end: #4dd0e1;     /* Мятно-бирюзовый — холодный оттенок из фона */
+            --accent-color: #ff4747;        /* Чуть темнее, чтобы кнопка выглядела сочно */
+            --accent-hover: #d63031;         /* При наведении — глубокий красный */
+            
+            /* Нейтралы */
             --text-main: #ffffff;
             --text-secondary: rgba(255, 255, 255, 0.85);
+            --black-core: #1a1a1a;          /* Чёрный для глубины и теней */
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
             color: var(--text-main);
             min-height: 100vh;
             line-height: 1.6;
         }
 
-        /* --- Первый экран --- */
         .hero {
             padding: 5rem 1rem 3rem 1rem;
             text-align: center;
@@ -35,8 +42,8 @@
             height: 140px;
             margin: 0 auto 2.5rem auto;
             display: block;
-            border-radius: 32px;               /* скруглённые углы */
-            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(var(--black-core), 0.4);
             animation: float 6s ease-in-out infinite;
         }
 
@@ -63,22 +70,21 @@
         .btn {
             display: inline-block;
             background: #fff;
-            color: #5b3fa8;
+            color: var(--accent-color);
             padding: 16px 40px;
             border-radius: 999px;
             font-weight: 700;
             font-size: 1.1rem;
             text-decoration: none;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 25px rgba(var(--black-core), 0.25);
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .btn:hover {
             transform: scale(1.05);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            box-shadow: 0 15px 35px rgba(var(--black-core), 0.35);
         }
 
-        /* --- Карточки (2 сверху + 1 широкая снизу) --- */
         .features-container {
             max-width: 800px;
             margin: 0 auto;
@@ -89,24 +95,26 @@
         }
 
         .feature-card {
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             padding: 2rem;
             border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 10px 30px rgba(var(--black-core), 0.15);
             transition: transform 0.3s, background 0.3s;
         }
 
         .feature-card:hover {
             transform: translateY(-8px);
-            background: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.22);
+            border-color: rgba(255, 255, 255, 0.3);
         }
 
         .card-icon-wrapper {
             font-size: 3rem;
             margin-bottom: 1.2rem;
+            color: var(--accent-color); /* Эмодзи в коралловом цвете */
         }
 
         .feature-card h3 {
@@ -121,7 +129,7 @@
 
         .wide-card {
             grid-column: 1 / -1;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.1);
         }
 
         .wide-card-inner {
@@ -130,7 +138,6 @@
             gap: 1.5rem;
         }
 
-        /* --- Футер --- */
         footer {
             text-align: center;
             padding: 2rem 1rem 3rem 1rem;
@@ -167,7 +174,7 @@
         <article class="feature-card">
             <div class="card-icon-wrapper">🖼️</div>
             <h3>18 Шаблонов</h3>
-            <p>От классических сеток до стильных фигур: сердечки, ромбы, бабочки. Выбери настроение для своих фото.</p>
+            <p>От классических сеток до стильных фигур: диагональ, бабочка. Выбери настроение для своих фото.</p>
         </article>
 
         <article class="feature-card">
