@@ -4,60 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Коллаж — собирай моменты</title>
-    <!-- FAVICON: эта строка заставит иконку показываться в вкладке браузера -->
     <link rel="icon" type="image/png" href="icon.png">
-    
+
     <style>
         :root {
-            --bg-color: #0f0f11;       /* Почти чёрный, но не глухой */
-            --card-bg: #1a1a1d;        /* Цвет карточек (тёмно-серый) */
             --text-main: #ffffff;
-            --text-secondary: #b3b3b3;
-            --accent: #ffaa00;         /* Тёплый янтарный акцент */
-            --accent-hover: #e69500;
-            --glow: 0 0 20px rgba(255, 170, 0, 0.3); /* Свечение для иконки */
+            --text-secondary: rgba(255, 255, 255, 0.85);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: var(--text-main);
+            min-height: 100vh;
             line-height: 1.6;
         }
 
-        /* --- Hero Section --- */
+        /* --- Первый экран --- */
         .hero {
-            padding: 5rem 1rem;
+            padding: 5rem 1rem 3rem 1rem;
             text-align: center;
             max-width: 600px;
             margin: 0 auto;
-            position: relative;
         }
 
-        /* Стили для большой иконки */
         .app-icon-large {
             width: 140px;
             height: 140px;
             margin: 0 auto 2.5rem auto;
             display: block;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+            border-radius: 32px;               /* скруглённые углы */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
             animation: float 6s ease-in-out infinite;
         }
 
         @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
+            50% { transform: translateY(-12px); }
         }
 
         h1 {
             font-size: 3rem;
             margin-bottom: 1rem;
             letter-spacing: -1px;
-            background: linear-gradient(to right, #fff, #ccc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
         }
 
         .hero-subtitle {
@@ -71,158 +62,145 @@
 
         .btn {
             display: inline-block;
-            background-color: var(--accent);
-            color: #000;
+            background: #fff;
+            color: #5b3fa8;
             padding: 16px 40px;
-            border-radius: 50px;
+            border-radius: 999px;
             font-weight: 700;
-            text-decoration: none;
             font-size: 1.1rem;
-            box-shadow: 0 10px 25px rgba(255, 170, 0, 0.4);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .btn:hover {
-            background-color: var(--accent-hover);
             transform: scale(1.05);
-            box-shadow: 0 15px 35px rgba(255, 170, 0, 0.6);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
         }
 
-        /* --- Grid Layout (2 + 1) --- */
+        /* --- Карточки (2 сверху + 1 широкая снизу) --- */
         .features-container {
             max-width: 800px;
             margin: 0 auto;
-            padding: 0 1rem 5rem 1rem;
+            padding: 0 1rem 4rem 1rem;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 2rem;
         }
 
         .feature-card {
-            background: var(--card-bg);
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             padding: 2rem;
             border-radius: 24px;
-            border: 1px solid rgba(255,255,255,0.05);
-            transition: transform 0.3s, box-shadow 0.3s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s, background 0.3s;
         }
 
         .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            border-color: rgba(255,255,255,0.15);
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.18);
         }
 
         .card-icon-wrapper {
             font-size: 3rem;
-            margin-bottom: 1.5rem;
-            opacity: 0.8;
+            margin-bottom: 1.2rem;
         }
 
         .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.8rem;
-            color: var(--text-main);
+            font-size: 1.4rem;
+            margin-bottom: 0.7rem;
         }
 
         .feature-card p {
             color: var(--text-secondary);
             font-size: 0.95rem;
-            flex-grow: 1;
         }
 
-        /* Широкая карточка внизу */
         .wide-card {
-            grid-column: 1 / -1; /* Растягивается на всю ширину */
-            background: linear-gradient(135deg, #2a2a2e 0%, #1a1a1d 100%);
-            border: 1px solid rgba(255, 170, 0, 0.1);
+            grid-column: 1 / -1;
+            background: rgba(255, 255, 255, 0.08);
         }
 
-        .wide-card:hover {
-            border-color: rgba(255, 170, 0, 0.3);
+        .wide-card-inner {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
         }
 
-        /* Footer */
+        /* --- Футер --- */
         footer {
             text-align: center;
-            padding: 3rem 1rem;
+            padding: 2rem 1rem 3rem 1rem;
             color: var(--text-secondary);
             font-size: 0.9rem;
-            border-top: 1px solid #222;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
         }
 
         footer a {
-            color: var(--accent);
-            text-decoration: none;
+            color: #fff;
+            text-decoration: underline;
         }
 
-        /* Mobile Adaptation */
         @media (max-width: 600px) {
-            .features-container {
-                grid-template-columns: 1fr;
-            }
+            .features-container { grid-template-columns: 1fr; }
             h1 { font-size: 2.2rem; }
-            .app-icon-large { width: 110px; height: 110px; }
+            .app-icon-large { width: 110px; height: 110px; border-radius: 26px; }
+            .wide-card-inner { flex-direction: column; text-align: center; }
         }
     </style>
 </head>
 <body>
 
     <section class="hero">
-        <!-- Большая иконка с анимацией -->
         <img src="icon.png" alt="Логотип Коллаж" class="app-icon-large">
-        
+
         <h1>Коллаж</h1>
-        <p class="hero-subtitle">Собери лучшие моменты в один красивый коллаж. Тепло, стильно, без лишних сложностей.</p>
-        
+        <p class="hero-subtitle">Собери лучшие моменты в один красивый коллаж. Просто, стильно, без лишних сложностей.</p>
+
         <a href="https://www.rustore.ru/catalog/app/com.example.photocollage" class="btn">Скачать в RuStore</a>
     </section>
 
     <section class="features-container">
-        <!-- Карточка 1 -->
         <article class="feature-card">
-            <div>
-                <div class="card-icon-wrapper">🖼️</div>
-                <h3>18 Шаблонов</h3>
-                <p>От классических сеток до стильных фигур: сердечки, ромбы, бабочки. Выбери настроение для своих фото.</p>
-            </div>
-            <div style="margin-top: 1rem; color: var(--accent); font-weight: bold;">
-            </div>
+            <div class="card-icon-wrapper">🖼️</div>
+            <h3>18 Шаблонов</h3>
+            <p>От классических сеток до стильных фигур: сердечки, ромбы, бабочки. Выбери настроение для своих фото.</p>
         </article>
 
-        <!-- Карточка 2 -->
         <article class="feature-card">
-            <div>
-                <div class="card-icon-wrapper">📐</div>
-                <h3>Любые форматы</h3>
-                <p>Подбери пропорции под задачу: 1:1 для соцсетей, 9:16 для сторис или 4:3 для печати.</p>
-            </div>
-            <div style="margin-top: 1rem; color: var(--accent); font-weight: bold;">
-                Автоподбор под платформу
-            </div>
+            <div class="card-icon-wrapper">📐</div>
+            <h3>Любые форматы</h3>
+            <p>Подбери пропорции под задачу: 1:1 для соцсетей, 9:16 для сторис или 4:3 и 3:4 для печати.</p>
         </article>
 
-        <!-- Широкая карточка 3 (вместо четвёртой маленькой) -->
-        <article class="wide-card">
-            <div style="display: flex; align-items: center; gap: 1rem;">
+        <article class="feature-card wide-card">
+            <div class="wide-card-inner">
                 <div class="card-icon-wrapper" style="margin: 0;">🎨</div>
                 <div>
                     <h3>Декор, рамки и фильтры</h3>
-                    <p>Добавь праздничные узоры, скругли углы или поставь двойную рамку. Настрой цвет фото, добавь ч/б эффект или теплоту плёнки.</p>
+                    <p>Добавь праздничные узоры, скругли углы или поставь двойную рамку. Настрой цвет фото: чёрно-белый, тёплый, холодный или контрастный. Вставь надписи и стикеры — двигай и поворачивай их как хочешь.</p>
                 </div>
             </div>
-            <div style="margin-top: 1.5rem; text-align: right; color: var(--accent); font-weight: bold; font-size: 1.1rem;">
-                Сделай коллаж уникальным
+        </article>
+    </section>
+
+    <section class="features-container" style="padding-top: 0;">
+        <article class="feature-card wide-card">
+            <div class="wide-card-inner">
+                <div class="card-icon-wrapper" style="margin: 0;">💾</div>
+                <div>
+                    <h3>Без водяных знаков</h3>
+                    <p>Сохраняй коллажи в высоком разрешении — до 2048 px, в формате PNG или JPG. Полностью бесплатно, все функции доступны сразу.</p>
+                </div>
             </div>
         </article>
     </section>
 
     <footer>
-        <p>Официальный сайт разработчика: <a href="https://yaroslav1990.github.io">yaroslav1990.github.io</a></p>
-        <p>Поддержка: <a href="mailto:app.sup1990@bk.ru">app.sup1990@bk.ru</a></p>
-        <p>&copy; 2023 Yaroslav1990. Все права защищены.</p>
+        <p>Почта поддержки: <a href="mailto:app.sup1990@bk.ru">app.sup1990@bk.ru</a></p>
     </footer>
 
 </body>
